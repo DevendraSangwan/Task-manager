@@ -1,0 +1,293 @@
+/* ================= BODY ================= */
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)),
+                url("../mahadev.png") no-repeat center center;
+    background-size:cover;
+    color:white;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px;
+    background: rgba(0,0,0,0.6);
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,255,255,0.3);
+}
+
+/* ================= MAIN ================= */
+.main {
+    padding:20px;
+    max-width:900px;
+    margin:auto;
+}
+
+/* ================= SEARCH ================= */
+.box {
+    display:flex;
+    gap:10px;
+    margin:25px 0;
+}
+
+.box input {
+    flex:1;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid #00cfff;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+.box button {
+    padding:12px 18px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#00cfff,#00ffcc);
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.box button:hover {
+    transform:scale(1.05);
+}
+
+/* ================= LIST ================= */
+#requestList div,
+#sentList div,
+#friendList div {
+    background: rgba(0,0,0,0.6);
+    padding:14px;
+    margin:12px 0;
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s;
+}
+
+#requestList div:hover,
+#sentList div:hover,
+#friendList div:hover {
+    transform:translateY(-3px);
+}
+
+/* ================= BUTTONS ================= */
+.accept {
+    background:linear-gradient(45deg,#00ffcc,#00cfff);
+    border:none;
+    padding:6px 10px;
+    border-radius:8px;
+}
+
+.reject {
+    background:linear-gradient(45deg,#ff4d4d,#ff0000);
+    border:none;
+    padding:6px 10px;
+    border-radius:8px;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    position:fixed;
+    top:0;
+    left:0;
+    width:220px;
+    height:100vh;
+    padding:20px;
+    background: rgba(0,0,0,0.9);
+    transform:translateX(-100%);
+    transition:0.3s;
+    z-index:1000;
+}
+
+.sidebar.active {
+    transform:translateX(0);
+}
+
+.sidebar button {
+    width:100%;
+    margin:10px 0;
+    padding:10px;
+    background:#1e2a38;
+    border:none;
+    border-radius:10px;
+    color:white;
+}
+
+.sidebar button:hover {
+    background:#00cfff;
+    color:black;
+}
+
+/* ================= FRIEND ================= */
+.friend {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.friend-name {
+    font-size:16px;
+    font-weight:600;
+}
+
+/* ================= ACTION BUTTONS ================= */
+.friend-actions {
+    display:flex;
+    gap:8px;
+}
+
+.friend-actions button {
+    padding:6px 12px;
+    border:none;
+    border-radius:20px;
+    font-size:13px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* CHAT */
+.friend-actions button:nth-child(1) {
+    background:#00cfff;
+    color:black;
+}
+
+/* VIEW */
+.friend-actions button:nth-child(2) {
+    background:#4facfe;
+    color:black;
+}
+
+/* REMOVE */
+.remove {
+    background:#ff4d4d;
+    color:white;
+}
+
+/* ================= MODAL ================= */
+.confirm-modal {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,0.7);
+    z-index:9999;
+}
+
+.confirm-modal.active {
+    display:flex;
+}
+
+.confirm-box {
+    width:300px;
+    padding:20px;
+    border-radius:12px;
+    background:#111;
+    text-align:center;
+}
+
+/* ================= POPUP ================= */
+.action-popup {
+    position:fixed;
+    top:15px;
+    right:15px;
+    padding:10px 15px;
+    border-radius:8px;
+    opacity:0;
+    transition:0.3s;
+    z-index:9999;
+}
+
+.action-popup.show {
+    opacity:1;
+}
+
+.action-popup.success {
+    background:#00ffcc;
+    color:black;
+}
+
+.action-popup.reject {
+    background:#ff4d4d;
+}
+
+/* ================= TOAST ================= */
+.toast {
+    position:fixed;
+    bottom:15px;
+    right:15px;
+    background:#00ffcc;
+    color:black;
+    padding:10px;
+    border-radius:8px;
+    opacity:0;
+}
+
+.toast.show {
+    opacity:1;
+}
+
+/* ================= MOBILE (FIXED PROPERLY) ================= */
+@media screen and (max-width:768px){
+
+    .main {
+        padding:12px;
+    }
+
+    .box {
+        flex-direction:column;
+    }
+
+    .box input,
+    .box button {
+        width:100%;
+    }
+
+    /* CARD FIX */
+    #friendList div {
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    /* BUTTONS IN ROW */
+    .friend-actions {
+        width:100%;
+        display:grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap:6px;
+    }
+
+    .friend-actions button {
+        width:100%;
+        padding:10px;
+        font-size:12px;
+        border-radius:10px;
+    }
+
+    .remove {
+        width:45px;
+    }
+
+    /* TEXT */
+    h3 {
+        font-size:16px;
+    }
+
+    /* POPUPS FULL WIDTH */
+    .toast,
+    .action-popup {
+        left:10px;
+        right:10px;
+        text-align:center;
+    }
+}

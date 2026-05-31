@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Create Test</title>
+
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/create-test.css?v=15">
+
+</head>
+
+<body>
+
+<!-- ================= UNIVERSAL SIDEBAR ================= -->
+<div id="sidebar" class="sidebar">
+
+    <h2>⚡ Menu</h2>
+
+    <button onclick="goHome()">🏠 Home</button>
+
+<button onclick="goTasks()">📋 Tasks</button>
+
+<button onclick="goGoals()">🎯 Goals</button>
+
+<button onclick="goFriends()">👥 Friends</button>
+
+<button onclick="goQuestionBank()">📚 Question Bank</button>
+
+<button onclick="goTests()">📝 Tests</button>
+
+<button onclick="goGrowth()">🌱 Growth Hub</button>
+
+<button onclick="goProfile()">👤 Profile</button>
+
+<button id="logoutBtn">🚪 Logout</button>
+
+</div>
+
+<!-- ================= PAGE ================= -->
+<div class="page">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+
+        <button class="menu-btn"
+        onclick="toggleSidebar()">☰</button>
+
+        <div class="top-title">
+
+            <h1>📝 Create Test</h1>
+
+            <p>
+            Create smart tests from question bank or manual input
+            </p>
+
+        </div>
+
+        <button class="back-btn"
+        onclick="location.href='tests.html'">
+        ⬅
+        </button>
+
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="main-card">
+
+        <!-- BASIC DETAILS -->
+        <h2 class="section-title">
+        Basic Details
+        </h2>
+
+        <div class="grid-2">
+
+            <div>
+                <label>Test Name</label>
+                <input type="text"
+                id="testName"
+                placeholder="Enter test name">
+            </div>
+
+            <div>
+                <label>Description</label>
+                <input type="text"
+                id="testDesc"
+                placeholder="Optional">
+            </div>
+
+            <div>
+                <label>Duration (Minutes)</label>
+                <input type="number"
+                id="duration"
+                placeholder="60">
+            </div>
+
+            <div>
+                <label>Total Marks</label>
+                <input type="number"
+                id="totalMarks"
+                placeholder="100">
+            </div>
+
+            <div>
+                <label>Passing Marks</label>
+                <input type="number"
+                id="passMarks"
+                placeholder="40">
+            </div>
+
+            <div>
+                <label>Negative Marking (%)</label>
+                <input type="number"
+                id="negativeMarks"
+                placeholder="25">
+            </div>
+
+        </div>
+
+        <!-- ================= TEST TYPE ================= -->
+        <h2 class="section-title">
+        Test Type
+        </h2>
+
+        <div class="mode-row">
+
+            <button id="simpleModeBtn"
+            class="mode-btn active"
+            onclick="setTestMode('simple')">
+            🧾 Simple Test
+            </button>
+
+            <button id="sectionModeBtn"
+            class="mode-btn"
+            onclick="setTestMode('section')">
+            📚 Section Wise Test
+            </button>
+
+        </div>
+
+        <!-- ================= SECTION BUILDER ================= -->
+        <div id="sectionArea" style="display:none;">
+
+            <div class="multi-source-box">
+
+                <h3>📚 Section Builder</h3>
+
+                <p>
+                Create sections like Physics / Chemistry / Maths
+                with separate sources and separate counts.
+                </p>
+
+                <div class="grid-2">
+
+                    <div>
+                        <label>Timer Mode</label>
+
+                        <select id="timerMode">
+                            <option value="common">⏱ Common Timer</option>
+                            <option value="section">📍 Section Timer</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Navigation Mode</label>
+
+                        <select id="navMode">
+                            <option value="free">🔓 Free Switch</option>
+                            <option value="lockback">🔒 Lock Previous</option>
+                            <option value="sequence">➡ Strict Sequence</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="button"
+                class="save-btn"
+                style="margin-top:14px;width:100%;"
+                onclick="addSectionBlock()">
+                ➕ Add Section
+                </button>
+
+                <div id="sectionListBox"
+                class="source-list-box"
+                style="margin-top:14px;">
+
+                    No sections added
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SCHEDULE -->
+        <h2 class="section-title">
+        Test Schedule (Optional)
+        </h2>
+
+        <div class="grid-2">
+
+            <div>
+                <label>Start Date</label>
+                <input type="date" id="startDate">
+            </div>
+
+            <div>
+                <label>Start Time</label>
+                <input type="time" id="startTime">
+            </div>
+
+            <div>
+                <label>End Date</label>
+                <input type="date" id="endDate">
+            </div>
+
+            <div>
+                <label>End Time</label>
+                <input type="time" id="endTime">
+            </div>
+
+        </div>
+
+        <div class="hint-box">
+        Leave blank if users can attempt anytime.
+        If filled, users can attempt only in this interval.
+        </div>
+
+        <!-- SOURCE -->
+        <h2 class="section-title">
+        Question Source
+        </h2>
+
+        <div class="mode-row">
+
+            <button id="btnBank"
+            class="mode-btn active"
+            onclick="setSourceMode('bank')">
+            📚 Question Bank
+            </button>
+
+            <button id="btnManual"
+            class="mode-btn"
+            onclick="setSourceMode('manual')">
+            ✍ Manual JSON
+            </button>
+
+        </div>
+
+        <!-- BANK AREA -->
+        <div id="bankArea">
+
+            <div class="grid-2">
+
+                <div>
+                    <label>Select Question Bank</label>
+
+                    <select id="ownerMode">
+
+                        <option value="self">
+                        My Question Bank
+                        </option>
+
+                        <option value="friend">
+                        Friend Question Bank
+                        </option>
+
+                    </select>
+                </div>
+
+                <div id="friendBankWrap">
+
+                    <label>Select Friend</label>
+
+                    <select id="friendBankList">
+                        <option value="">
+                        Select Friend
+                        </option>
+                    </select>
+
+                </div>
+
+                <div>
+                    <label>Subject</label>
+
+                    <select id="subjectList">
+                        <option value="">All</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Chapter</label>
+
+                    <select id="chapterList">
+                        <option value="">All</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Topic</label>
+
+                    <select id="topicList">
+                        <option value="">All</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>No. of Questions</label>
+
+                    <input type="number"
+                    id="questionCount"
+                    placeholder="20">
+                </div>
+
+            </div>
+
+            <!-- ADVANCED MULTI SOURCE -->
+            <div class="multi-source-box">
+
+                <h3>🎯 Advanced Multi Topic Selection</h3>
+
+                <p>
+                Add multiple subject/chapter/topic sources.
+                Keep old filters working same.
+                </p>
+
+                <div class="grid-2">
+
+                    <div>
+                        <label>Distribution</label>
+
+                        <select id="distributionMode">
+                            <option value="random">🎲 Random Pool</option>
+                            <option value="equal">⚖ Equal Distribution</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Question Count Mode</label>
+
+                        <select id="countMode">
+                            <option value="total">📦 Total Count</option>
+                            <option value="rowwise">📍 Per Row Count</option>
+                        </select>
+                    </div>
+
+                    <div style="grid-column:1/-1;">
+                        <button type="button"
+                        class="save-btn"
+                        onclick="addSourceFilter()"
+                        style="width:100%;">
+                        ➕ Add Current Selection
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="sourceListBox"
+                class="source-list-box">
+
+                    No extra sources added
+
+                </div>
+
+            </div>
+
+            <div class="hint-box">
+
+                If only Subject selected,
+                random questions come from all folders.
+
+                <br><br>
+
+                If Friend Question Bank selected,
+                questions load from selected friend's data.
+
+                <br><br>
+
+                Advanced mode lets you combine multiple topics / chapters / subjects.
+
+                <br><br>
+
+                In Section Mode:
+                First choose Subject / Chapter / Topic above,
+                then inside each section click:
+                <b>Add Current Selection</b>
+
+            </div>
+
+        </div>
+
+        <!-- MANUAL -->
+        <div id="manualArea"
+        style="display:none;">
+
+            <label>
+            Paste JSON Questions
+            </label>
+
+            <textarea id="manualJson"
+            placeholder='[{"question":"2+2?","options":["1","2","3","4"],"answer":3}]'></textarea>
+
+        </div>
+
+        <!-- ASSIGN -->
+        <h2 class="section-title">
+        Assign Test
+        </h2>
+
+        <div class="assign-card">
+
+            <label class="tick-row">
+
+                <input type="checkbox"
+                id="assignSelf"
+                checked>
+
+                <span>Myself</span>
+
+            </label>
+
+            <div id="friendList"
+            class="friend-list"></div>
+
+        </div>
+
+        <!-- SETTINGS -->
+        <h2 class="section-title">
+        Settings
+        </h2>
+
+        <div class="settings-grid">
+
+            <label class="tick-row">
+
+                <input type="checkbox"
+                id="shuffleQuestions"
+                checked>
+
+                <span>
+                Shuffle Questions
+                </span>
+
+            </label>
+
+            <label class="tick-row">
+
+                <input type="checkbox"
+                id="shuffleOptions"
+                checked>
+
+                <span>
+                Shuffle Options
+                </span>
+
+            </label>
+
+            <label class="tick-row">
+
+                <input type="radio"
+                name="resultMode"
+                id="instantResult"
+                checked>
+
+                <span>
+                Instant Result
+                </span>
+
+            </label>
+
+            <label class="tick-row">
+
+                <input type="radio"
+                name="resultMode"
+                id="releaseLater">
+
+                <span>
+                Release Score Later
+                </span>
+
+            </label>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="btn-row">
+
+            <button class="preview-btn"
+            onclick="previewTest()">
+            👁 Preview
+            </button>
+
+            <button class="save-btn"
+            onclick="createTest()">
+            🚀 Create Test
+            </button>
+
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="preview-card">
+
+            <h2 class="section-title">
+            Preview
+            </h2>
+
+            <div id="previewBox">
+                No Preview Yet
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ERROR -->
+<div id="errorPopup"
+class="center-popup">
+Message
+</div>
+
+<script type="module"
+src="js/menu.js"></script>
+
+<script type="module"
+src="js/create-test.js?v=15"></script>
+
+</body>
+</html>

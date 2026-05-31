@@ -1,0 +1,213 @@
+/* ================= REMOVE TOP NAV ================= */
+.navbar,
+.top-nav,
+.nav-menu,
+header nav,
+header{
+    display:none !important;
+}
+
+/* ================= BODY ================= */
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:
+    linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.95)),
+    url("../mahadev.png") center/cover fixed;
+    color:#fff;
+}
+
+/* ================= MAIN WRAPPER ================= */
+.main{
+    margin-left:0 !important;
+}
+
+/* ================= PAGE ================= */
+.page{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:24px;
+    padding:18px 22px;
+    border-radius:22px;
+    background:rgba(15,15,15,.88);
+    border:1px solid rgba(0,255,255,.15);
+    box-shadow:0 0 20px rgba(0,255,255,.08);
+}
+
+/* TITLE */
+.top-title{
+    flex:1;
+}
+
+.top-title h1{
+    margin:0;
+    font-size:30px;
+    text-shadow:0 0 14px rgba(0,255,255,.35);
+}
+
+.top-title p{
+    margin:4px 0 0;
+    color:#9eeeff;
+    font-size:13px;
+}
+
+/* ================= BUTTONS ================= */
+.menu-btn,
+.back-btn{
+    border:none;
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    cursor:pointer;
+    font-size:22px;
+    font-weight:700;
+}
+
+.menu-btn{
+    background:linear-gradient(45deg,#00cfff,#00ffcc);
+    color:#000;
+}
+
+.back-btn{
+    background:#222;
+    color:#fff;
+}
+
+/* ================= GRID LAYOUT ================= */
+.page{
+    display:grid;
+    grid-template-columns: 1fr 380px;
+    gap:20px;
+}
+
+/* ================= CARD ================= */
+.main-card,
+.preview-card{
+    background:rgba(16,16,16,.90);
+    border:1px solid rgba(0,255,255,.12);
+    border-radius:20px;
+    padding:22px;
+    box-shadow:0 0 18px rgba(0,255,255,.05);
+}
+
+/* ================= TITLE ================= */
+.section-title{
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:12px;
+    text-shadow:0 0 8px rgba(0,255,255,.25);
+}
+
+/* ================= INPUTS ================= */
+input,
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:1px solid rgba(0,255,255,.12);
+    background:#0e0e0e;
+    color:#fff;
+    font-size:14px;
+}
+
+textarea{
+    min-height:180px;
+}
+
+/* ================= BUTTON ROW ================= */
+.btn-row{
+    display:flex;
+    gap:12px;
+    margin-top:18px;
+}
+
+.preview-btn,
+.save-btn{
+    flex:1;
+    border:none;
+    padding:14px;
+    border-radius:14px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.preview-btn{
+    background:#2a2a2a;
+    color:#fff;
+}
+
+.save-btn{
+    background:linear-gradient(45deg,#00cfff,#00ffcc);
+    color:#000;
+}
+
+/* ================= PREVIEW ================= */
+.preview-card{
+    max-height:600px;
+    overflow:auto;
+}
+
+/* ================= QUESTION BOX ================= */
+.qbox{
+    background:#171717;
+    padding:14px;
+    border-radius:14px;
+    margin-bottom:12px;
+}
+
+.opt{
+    background:#242424;
+    padding:10px;
+    border-radius:10px;
+    margin:6px 0;
+}
+
+.correct{
+    background:#00ffcc;
+    color:#000;
+}
+
+/* ================= TOAST ================= */
+#toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:12px 16px;
+    border-radius:12px;
+    background:#111;
+    border:1px solid #00eaff;
+    transform:translateY(-120px);
+    opacity:0;
+    transition:.3s;
+}
+
+#toast.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+
+.page{
+    grid-template-columns:1fr;
+}
+
+.preview-card{
+    order:2;
+}
+
+.main-card{
+    order:1;
+}
+
+}

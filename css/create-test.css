@@ -1,0 +1,534 @@
+/* ================= BODY ================= */
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:
+    linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.94)),
+    url("../mahadev.png") center/cover no-repeat fixed;
+    color:#fff;
+}
+
+/* ================= PAGE ================= */
+.page{
+    min-height:100vh;
+    padding-left:260px;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:18px 24px;
+    background:rgba(0,0,0,.42);
+    backdrop-filter:blur(8px);
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+.top-title h1{
+    margin:0;
+    font-size:34px;
+}
+
+.top-title p{
+    margin:5px 0 0;
+    color:#cfd8dc;
+    font-size:14px;
+}
+
+.menu-btn,
+.back-btn{
+    border:none;
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:20px;
+    font-weight:700;
+    background:linear-gradient(45deg,#00cfff,#00ffcc);
+    color:#000;
+}
+
+.back-btn{
+    margin-left:auto;
+}
+
+/* ================= CARD ================= */
+.main-card{
+    max-width:1150px;
+    margin:28px auto;
+    padding:28px;
+    border-radius:26px;
+    background:rgba(20,30,45,.88);
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+    border:1px solid rgba(255,255,255,.05);
+}
+
+.section-title{
+    margin:26px 0 14px;
+    font-size:28px;
+    color:#fff6d5;
+}
+
+/* ================= GRID ================= */
+.grid-2{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.settings-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+}
+
+/* ================= FORM ================= */
+label{
+    display:block;
+    margin-bottom:8px;
+    font-size:15px;
+    color:#dfefff;
+    font-weight:600;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    box-sizing:border-box;
+    border:none;
+    outline:none;
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:15px;
+    background:rgba(255,255,255,.08);
+    color:#fff;
+}
+
+select option{
+    color:#000;
+}
+
+textarea{
+    min-height:220px;
+    resize:vertical;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#b0bec5;
+}
+
+/* ================= MODE ================= */
+.mode-row,
+.test-mode-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-bottom:18px;
+}
+
+.mode-btn,
+.test-mode-btn{
+    border:none;
+    padding:16px;
+    border-radius:16px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:700;
+    color:#fff;
+    background:rgba(255,255,255,.08);
+}
+
+.mode-btn.active,
+.test-mode-btn.active{
+    color:#000;
+    background:linear-gradient(45deg,#00cfff,#00ffcc);
+}
+
+/* ================= HINT ================= */
+.hint-box{
+    margin-top:16px;
+    padding:14px;
+    border-radius:14px;
+    background:rgba(255,255,255,.05);
+    color:#d5e5ea;
+    line-height:1.5;
+}
+
+/* ================= ASSIGN ================= */
+.assign-card{
+    padding:18px;
+    border-radius:18px;
+    background:rgba(255,255,255,.05);
+}
+
+.friend-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:14px;
+}
+
+.friend-item,
+.tick-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    width:100%;
+    padding:14px 16px;
+    border-radius:16px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.03);
+    box-sizing:border-box;
+    font-size:17px;
+    font-weight:600;
+    color:#fff;
+}
+
+.friend-item span,
+.tick-row span{
+    flex:1;
+    text-align:left;
+}
+
+.friend-item input[type="checkbox"],
+.tick-row input[type="checkbox"],
+.tick-row input[type="radio"]{
+    width:22px;
+    height:22px;
+    cursor:pointer;
+    accent-color:#00ffd0;
+    flex-shrink:0;
+}
+
+.friend-item:hover,
+.tick-row:hover{
+    background:rgba(0,255,255,.08);
+    transition:.2s;
+}
+
+/* ================= BUTTONS ================= */
+.btn-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-top:24px;
+}
+
+.preview-btn,
+.save-btn{
+    border:none;
+    padding:16px;
+    border-radius:16px;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.preview-btn{
+    background:rgba(255,255,255,.10);
+    color:#fff;
+}
+
+.save-btn{
+    background:linear-gradient(45deg,#00cfff,#00ffcc);
+    color:#000;
+}
+
+/* ================= PREVIEW ================= */
+.preview-card{
+    margin-top:26px;
+    padding:22px;
+    border-radius:20px;
+    background:rgba(255,255,255,.04);
+}
+
+#previewBox{
+    color:#dfe7ea;
+    line-height:1.6;
+}
+
+/* ================= TOAST ================= */
+#toast{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#00e6b8;
+    color:#000;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:700;
+    opacity:0;
+    pointer-events:none;
+    transition:.25s;
+    z-index:9999;
+}
+
+#toast.show{
+    opacity:1;
+}
+
+/* ================= ERROR ================= */
+.center-popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(.8);
+    background:#ff4d6d;
+    color:#fff;
+    padding:18px 24px;
+    border-radius:16px;
+    font-weight:700;
+    opacity:0;
+    pointer-events:none;
+    transition:.25s;
+    z-index:9999;
+}
+
+.center-popup.show{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+}
+
+/* ===================================================== */
+/* MULTI SOURCE BOX */
+/* ===================================================== */
+
+.multi-source-box{
+    margin-top:18px;
+    padding:20px;
+    border-radius:20px;
+    background:linear-gradient(135deg,
+    rgba(0,255,255,.07),
+    rgba(255,255,255,.03));
+    border:1px solid rgba(0,255,255,.12);
+    box-shadow:0 10px 30px rgba(0,0,0,.22);
+}
+
+.multi-source-box h3{
+    margin:0 0 8px;
+    font-size:22px;
+}
+
+.multi-source-box p{
+    margin:0 0 16px;
+    color:#d6eef2;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.source-list-box{
+    margin-top:16px;
+    padding:14px;
+    border-radius:16px;
+    background:rgba(255,255,255,.04);
+    min-height:56px;
+}
+
+/* ================= SOURCE ROWS ================= */
+.source-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    margin-bottom:10px;
+    border-radius:14px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.04);
+}
+
+.source-label{
+    flex:1;
+    font-weight:600;
+    line-height:1.5;
+}
+
+.remove-source-btn{
+    border:none;
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(45deg,#ff4d4d,#ff7676);
+}
+
+/* ===================================================== */
+/* NEW SECTION BUILDER */
+/* ===================================================== */
+
+.section-builder{
+    margin-top:22px;
+    padding:22px;
+    border-radius:22px;
+    background:linear-gradient(135deg,
+    rgba(255,215,0,.06),
+    rgba(255,255,255,.03));
+    border:1px solid rgba(255,215,0,.12);
+}
+
+.section-builder h3{
+    margin:0 0 10px;
+    font-size:22px;
+    color:#fff6d5;
+}
+
+.section-builder p{
+    margin:0 0 16px;
+    color:#dfe7ea;
+    line-height:1.5;
+    font-size:14px;
+}
+
+.section-list-box{
+    margin-top:16px;
+}
+
+.section-card{
+    padding:16px;
+    border-radius:18px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.04);
+    margin-bottom:14px;
+}
+
+.section-card h4{
+    margin:0 0 12px;
+    font-size:18px;
+}
+
+.section-tools{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.section-meta{
+    margin-top:12px;
+    padding:12px;
+    border-radius:14px;
+    background:rgba(0,0,0,.18);
+    font-size:14px;
+    color:#d8f6ff;
+    line-height:1.6;
+}
+
+.remove-section-btn{
+    margin-top:12px;
+    border:none;
+    padding:12px;
+    width:100%;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:700;
+    background:linear-gradient(45deg,#ff4d4d,#ff7676);
+    color:#fff;
+}
+
+/* ===================================================== */
+/* NEW SECTION INNER SOURCE ROWS */
+/* ===================================================== */
+
+.section-source-list{
+    margin-top:12px;
+}
+
+.section-source-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 12px;
+    margin-bottom:8px;
+    border-radius:12px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.03);
+}
+
+.section-source-text{
+    flex:1;
+    font-size:14px;
+    color:#eafcff;
+    line-height:1.5;
+    word-break:break-word;
+}
+
+.section-source-remove{
+    border:none;
+    min-width:36px;
+    height:36px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(45deg,#ff4d4d,#ff7676);
+}
+
+/* ===================================================== */
+/* MOBILE */
+/* ===================================================== */
+
+@media(max-width:900px){
+
+    .page{
+        padding-left:0;
+    }
+
+    .grid-2,
+    .settings-grid,
+    .btn-row,
+    .mode-row,
+    .test-mode-row,
+    .section-tools{
+        grid-template-columns:1fr;
+    }
+
+    .top-title h1{
+        font-size:28px;
+    }
+
+    .main-card{
+        margin:14px;
+        padding:18px;
+    }
+
+    .multi-source-box,
+    .section-builder{
+        padding:16px;
+    }
+}
+
+@media(max-width:768px){
+
+    .friend-item,
+    .tick-row{
+        padding:13px 14px;
+        font-size:15px;
+    }
+
+    .friend-item input[type="checkbox"],
+    .tick-row input[type="checkbox"],
+    .tick-row input[type="radio"]{
+        width:20px;
+        height:20px;
+    }
+
+    .source-item,
+    .section-source-item{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .remove-source-btn,
+    .section-source-remove{
+        width:100%;
+        height:auto;
+        padding:10px;
+    }
+}

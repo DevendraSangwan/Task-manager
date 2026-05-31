@@ -1,0 +1,209 @@
+/* ================= PAGE ================= */
+
+.main{
+padding:20px;
+}
+
+/* ================= BOX ================= */
+
+.glass-box{
+background:rgba(0,0,0,.55);
+padding:18px;
+border-radius:14px;
+margin-top:18px;
+box-shadow:0 0 15px rgba(0,255,255,.08);
+}
+
+.glass-box h3{
+margin:0 0 15px;
+color:#00eaff;
+}
+
+/* ================= INPUTS ================= */
+
+input{
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border:none;
+border-radius:10px;
+background:rgba(255,255,255,.08);
+color:#fff;
+box-sizing:border-box;
+}
+
+/* ================= BUTTONS ================= */
+
+.main-btn,
+.small-btn,
+.danger-btn{
+border:none;
+padding:10px 16px;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.main-btn,
+.small-btn{
+background:linear-gradient(45deg,#00cfff,#00ffcc);
+color:#000;
+}
+
+.danger-btn{
+background:#ff4d4d;
+color:#fff;
+}
+
+/* ================= DATE ================= */
+
+.date-head{
+margin:18px 0 10px;
+font-size:18px;
+font-weight:bold;
+color:#00ffcc;
+}
+
+/* ================= CARD ================= */
+
+.insight-card{
+padding:14px;
+border-radius:12px;
+background:rgba(255,255,255,.05);
+margin-bottom:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:14px;
+}
+
+.i-left{
+flex:1;
+min-width:0;
+}
+
+.i-text{
+font-size:16px;
+font-weight:500;
+word-break:break-word;
+}
+
+.i-time{
+font-size:13px;
+color:#aaa;
+margin-top:6px;
+}
+
+.i-actions{
+display:flex;
+gap:8px;
+flex-shrink:0;
+}
+
+.i-actions button{
+padding:8px 12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+white-space:nowrap;
+}
+
+/* ================= POPUP ================= */
+
+.popup-wrap{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.75);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:.25s;
+z-index:9999;
+}
+
+.popup-wrap.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.popup-box{
+width:340px;
+max-width:95%;
+background:#111;
+padding:22px;
+border-radius:16px;
+box-shadow:0 0 25px rgba(0,255,255,.18);
+}
+
+.popup-actions{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.popup-actions button{
+flex:1;
+}
+
+/* ================= TOAST ================= */
+
+#toast{
+position:fixed;
+bottom:25px;
+left:50%;
+transform:translateX(-50%);
+padding:12px 18px;
+background:#00ffcc;
+color:#000;
+font-weight:bold;
+border-radius:10px;
+opacity:0;
+pointer-events:none;
+transition:.25s;
+z-index:99999;
+}
+
+#toast.show{
+opacity:1;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+.insight-card{
+flex-direction:column;
+align-items:stretch;
+}
+
+.i-actions{
+width:100%;
+}
+
+.i-actions button{
+flex:1;
+}
+
+.popup-actions{
+flex-direction:column;
+}
+
+}
+.friend-card{
+padding:14px;
+border-radius:12px;
+background:rgba(255,255,255,.05);
+margin-bottom:10px;
+cursor:pointer;
+transition:.25s ease;
+}
+
+.friend-card:hover{
+background:linear-gradient(45deg,#00cfff,#00ffcc);
+color:#000;
+transform:translateX(5px);
+box-shadow:0 0 15px rgba(0,255,255,.35);
+}

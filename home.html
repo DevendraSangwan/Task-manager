@@ -1,0 +1,116 @@
+<!-- home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ultimate Dashboard</title>
+
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+<h2>⚡ Menu</h2>
+
+<button onclick="goHome()">🏠 Home</button>
+<button onclick="goTasks()">📋 Tasks</button>
+  <button onclick="goPlanner()"> 📅 Planner </button>
+<button onclick="goGoals()">🎯 Goals</button>
+<button onclick="goFriends()">👥 Friends</button>
+<button onclick="goQuestionBank()">📚 Question Bank</button>
+<button onclick="goTests()">📝 Tests</button>
+<button onclick="goGrowth()">🌱 Growth Hub</button>
+<button onclick="goProfile()">👤 Profile</button>
+<button id="logoutBtn">🚪 Logout</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- NAV -->
+<div class="navbar">
+
+<div class="nav-left">
+<button class="menu-btn" onclick="toggleSidebar()">☰</button>
+<h2 id="username">Welcome</h2>
+</div>
+
+<div class="nav-right">
+<button class="top-btn" onclick="openCustomizer()">⚙ Customize</button>
+<button class="top-btn" onclick="openAddPopup()">➕ Add</button>
+</div>
+
+</div>
+
+<!-- CENTER -->
+<div class="today-bar">
+<h3 id="todayDate">Today</h3>
+<p id="countdownText">Loading...</p>
+</div>
+
+<!-- GRID -->
+<div id="dashboardGrid" class="dashboard-grid"></div>
+
+</div>
+
+<!-- ADD POPUP -->
+<div id="addPopup" class="popup-wrap">
+<div class="popup-box">
+
+<div class="popup-head">
+<h3>Add New</h3>
+<button class="close-x" onclick="closeAddPopup()">✕</button>
+</div>
+
+<div class="type-grid">
+
+<div class="type-card" onclick="selectAddType('task')">📋<span>Task</span></div>
+<div class="type-card" onclick="selectAddType('goal')">🎯<span>Goal</span></div>
+<div class="type-card" onclick="selectAddType('mistakes')">❌<span>Mistake</span></div>
+<div class="type-card" onclick="selectAddType('insights')">🧠<span>Insight</span></div>
+<div class="type-card" onclick="selectAddType('quest')">❓<span>Quest</span></div>
+<div class="type-card" onclick="selectAddType('smartmoves')">🚀<span>Smart Move</span></div>
+
+</div>
+
+</div>
+</div>
+
+<!-- CUSTOM -->
+<div id="customPopup" class="popup-wrap">
+<div class="popup-box">
+
+<div class="popup-head">
+<h3>Customize</h3>
+<button class="close-x" onclick="closeCustomizer()">✕</button>
+</div>
+
+<div class="check-grid">
+
+<label><input type="checkbox" value="focus" checked> Focus</label>
+<label><input type="checkbox" value="tasks" checked> Tasks</label>
+<label><input type="checkbox" value="quote" checked> Quote</label>
+<label><input type="checkbox" value="goals" checked> Goals</label>
+<label><input type="checkbox" value="growth" checked> Growth</label>
+
+</div>
+
+<div class="popup-actions">
+<button class="main-btn" onclick="saveLayout()">Save</button>
+<button class="danger-btn" onclick="closeCustomizer()">Cancel</button>
+</div>
+
+</div>
+</div>
+
+<div id="toast"></div>
+
+<script type="module" src="js/menu.js"></script>
+<script type="module" src="js/home.js"></script>
+
+</body>
+</html>

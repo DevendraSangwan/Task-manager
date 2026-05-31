@@ -1,0 +1,353 @@
+/* ========================= */
+/* COMPLETE CORRECTED CSS */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#ececec;
+    overflow-x:auto;
+    padding:20px;
+}
+
+/* TITLE */
+
+h1{
+    font-size:58px;
+    margin-bottom:40px;
+    color:#111;
+}
+
+/* MAIN CONTAINER */
+
+.fishbone{
+    position:relative;
+    width:1800px;
+    height:900px;
+    margin:auto;
+}
+
+/* ========================= */
+/* FISH BODY */
+/* ========================= */
+
+.body{
+    position:absolute;
+
+    left:250px;
+    top:390px;
+
+    width:1120px;
+    height:72px;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        to bottom,
+        #9c9c9c 0%,
+        #2a2a2a 45%,
+        #0f0f0f 50%,
+        #6f6f6f 100%
+    );
+
+    box-shadow:
+    0 0 18px rgba(0,0,0,0.35),
+    inset 0 0 12px rgba(255,255,255,0.15);
+}
+
+/* ========================= */
+/* FISH TAIL */
+/* ========================= */
+
+.tail{
+    position:absolute;
+
+    left:90px;
+    top:280px;
+
+    width:0;
+    height:0;
+
+    border-top:180px solid transparent;
+    border-bottom:180px solid transparent;
+    border-right:210px solid #149cd4;
+
+    filter:drop-shadow(0 0 8px rgba(0,0,0,0.25));
+}
+
+/* ========================= */
+/* FISH HEAD */
+/* ========================= */
+
+.head{
+    position:absolute;
+
+    right:210px;
+    top:250px;
+
+    width:190px;
+    height:300px;
+
+    background:linear-gradient(
+        135deg,
+        #0076d8,
+        #39d5ff
+    );
+
+    border-radius:50% 45% 50% 45%;
+
+    transform:rotate(-8deg);
+
+    box-shadow:0 0 15px rgba(0,0,0,0.25);
+}
+
+/* ========================= */
+/* EYE */
+/* ========================= */
+
+.eye{
+    position:absolute;
+
+    width:42px;
+    height:42px;
+
+    background:white;
+
+    border-radius:50%;
+
+    top:70px;
+    left:45px;
+}
+
+/* ========================= */
+/* MOUTH */
+/* ========================= */
+
+.mouth{
+    position:absolute;
+
+    width:70px;
+    height:120px;
+
+    border-left:12px solid white;
+
+    border-radius:50%;
+
+    right:35px;
+    bottom:35px;
+
+    transform:rotate(18deg);
+}
+
+/* ========================= */
+/* BRANCH LINES */
+/* ========================= */
+
+.branch{
+    position:absolute;
+
+    width:180px;
+    height:4px;
+
+    background:#222;
+}
+
+/* TOP BRANCH */
+
+.top{
+    transform:rotate(-60deg);
+}
+
+/* BOTTOM BRANCH */
+
+.bottom{
+    transform:rotate(60deg);
+}
+
+/* ========================= */
+/* TOP BRANCH POSITIONS */
+/* ========================= */
+
+.t1{
+    left:520px;
+    top:200px;
+}
+
+.t2{
+    left:820px;
+    top:200px;
+}
+
+.t3{
+    left:1120px;
+    top:200px;
+}
+
+/* ========================= */
+/* BOTTOM BRANCH POSITIONS */
+/* ========================= */
+
+.b1{
+    left:520px;
+    top:440px;
+}
+
+.b2{
+    left:820px;
+    top:440px;
+}
+
+.b3{
+    left:1120px;
+    top:440px;
+}
+
+/* ========================= */
+/* CATEGORY OVALS */
+/* ========================= */
+
+.label{
+    position:absolute;
+
+    width:150px;
+    height:60px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        to bottom,
+        #45ccff,
+        #0069c4
+    );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+
+    font-size:20px;
+    font-weight:bold;
+
+    box-shadow:
+    0 0 12px rgba(0,0,0,0.25),
+    inset 0 2px 10px rgba(255,255,255,0.25);
+}
+
+/* ========================= */
+/* TOP LABELS */
+/* ========================= */
+
+.l1{
+    left:470px;
+    top:120px;
+}
+
+.l2{
+    left:770px;
+    top:120px;
+}
+
+.l3{
+    left:1070px;
+    top:120px;
+}
+
+/* ========================= */
+/* BOTTOM LABELS */
+/* ========================= */
+
+.bl1{
+    left:470px;
+    top:540px;
+}
+
+.bl2{
+    left:770px;
+    top:540px;
+}
+
+.bl3{
+    left:1070px;
+    top:540px;
+}
+
+/* ========================= */
+/* TEXT CONTAINERS */
+/* ========================= */
+
+.text{
+    position:absolute;
+    width:250px;
+}
+
+/* ========================= */
+/* TEXT LINES */
+/* ========================= */
+
+.text div{
+
+    margin:18px 0;
+
+    padding-bottom:6px;
+
+    border-bottom:2px solid #6b6b6b;
+
+    font-size:18px;
+    font-weight:bold;
+
+    color:#111;
+
+    outline:none;
+}
+
+/* ACTIVE EDIT */
+
+.text div:focus{
+    border-bottom:2px solid #0077ff;
+}
+
+/* ========================= */
+/* TOP TEXT */
+/* ========================= */
+
+.tx1{
+    left:440px;
+    top:235px;
+}
+
+.tx2{
+    left:740px;
+    top:235px;
+}
+
+.tx3{
+    left:1040px;
+    top:235px;
+}
+
+/* ========================= */
+/* BOTTOM TEXT */
+/* ========================= */
+
+.btx1{
+    left:440px;
+    top:500px;
+}
+
+.btx2{
+    left:740px;
+    top:500px;
+}
+
+.btx3{
+    left:1040px;
+    top:500px;
+}

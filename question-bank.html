@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Question Bank</title>
+
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/question-bank.css?v=2">
+<link rel="stylesheet" href="css/sidebar.css">
+
+</head>
+
+<body>
+
+<!-- UNIVERSAL SIDEBAR -->
+<div id="sidebar" class="sidebar">
+
+<h2>⚡ Menu</h2>
+
+<button onclick="goHome()">🏠 Home</button>
+
+<button onclick="goTasks()">📋 Tasks</button>
+ <button onclick="goPlanner()"> 📅 Planner </button>
+<button onclick="goGoals()">🎯 Goals</button>
+
+<button onclick="goFriends()">👥 Friends</button>
+
+<button onclick="goQuestionBank()">📚 Question Bank</button>
+
+<button onclick="goTests()">📝 Tests</button>
+
+<button onclick="goGrowth()">🌱 Growth Hub</button>
+
+<button onclick="goProfile()">👤 Profile</button>
+
+<button onclick="logout()">🚪 Logout</button>
+
+</div>
+
+<!-- MAIN -->
+<div class="page">
+
+<!-- TOP BAR -->
+<div class="top-bar">
+
+<button class="menu-btn"
+onclick="toggleSidebar()">
+☰
+</button>
+
+<h1>📚 Question Bank</h1>
+
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+<p>
+Store Questions • Organize Folders • Build Smart Tests
+</p>
+
+</div>
+
+<!-- MAIN BUTTONS -->
+<div class="card-wrap">
+
+<div class="big-card"
+onclick="location.href='add-question.html'">
+
+<div class="icon">➕</div>
+
+<h2>Add Questions</h2>
+
+<p>
+Paste JSON and save into folders
+</p>
+
+</div>
+
+<div class="big-card"
+onclick="location.href='view-question.html'">
+
+<div class="icon">📂</div>
+
+<h2>View Questions</h2>
+
+<p>
+Browse subjects and preview stored questions
+</p>
+
+</div>
+
+</div>
+
+<!-- FRIEND SECTION -->
+<div class="friend-section">
+
+<h2 class="friend-title">
+👥 Friends Question Banks
+</h2>
+
+<div id="friendCards"
+class="card-wrap">
+</div>
+
+</div>
+
+</div>
+
+<!-- JS -->
+<script type="module"
+src="js/menu.js"></script>
+
+<script type="module"
+src="js/question-bank.js?v=2"></script>
+
+</body>
+</html>
